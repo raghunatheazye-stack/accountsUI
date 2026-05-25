@@ -1,0 +1,35 @@
+<div class="container">
+
+  <h2>Fetch Account Details</h2>
+
+  <label>Mobile Number</label>
+
+  <input
+    type="text"
+    [(ngModel)]="mobileNumber"
+    placeholder="Enter mobile number"
+  />
+
+  <button (click)="fetchAccounts()">Fetch Accounts</button>
+
+  <p *ngIf="errorMessage" style="color:red">
+    {{ errorMessage }}
+  </p>
+
+  <div class="card" *ngIf="accountData">
+    <h3>Customer Details</h3>
+
+    <p><strong>Name:</strong> {{ accountData.name }}</p>
+    <p><strong>Email:</strong> {{ accountData.email }}</p>
+    <p><strong>Mobile Number:</strong> {{ accountData.mobileNumber }}</p>
+
+    <hr>
+
+    <h3>Account Details</h3>
+
+    <p><strong>Account Number:</strong> {{ accountData.accountsDto.accountNumber }}</p>
+    <p><strong>Account Type:</strong> {{ accountData.accountsDto.accountType }}</p>
+    <p><strong>Branch Address:</strong> {{ accountData.accountsDto.branchAddress }}</p>
+  </div>
+
+</div>
